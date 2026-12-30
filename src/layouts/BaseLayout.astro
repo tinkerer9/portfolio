@@ -38,7 +38,7 @@ const buildDate = new Date().toLocaleString('en-US', {
         />
     </head>
     <body>
-        <div class="stack backgrounds">
+        <div class="flex flex-col backgrounds">
             <Nav />
             <slot />
             <Footer />
@@ -47,63 +47,5 @@ const buildDate = new Date().toLocaleString('en-US', {
         <script>
             addEventListener('load', () => document.documentElement.classList.add('loaded'));
         </script>
-
-        <style>
-            :root {
-                --bg-placeholder: linear-gradient(transparent, transparent);
-                --bg-main: url('/assets/backgrounds/main-800w.jpg');
-                --bg-main-curves: url('/assets/backgrounds/main.svg');
-                --bg-subtle-1: var(--bg-placeholder);
-                --bg-subtle-2: var(--bg-placeholder);
-                --bg-footer: var(--bg-placeholder);
-                --bg-svg-blend-mode: overlay;
-                --bg-blend-mode: darken;
-                --bg-aspect-ratio: 2.25;
-                --bg-scale: 1.68;
-                --bg-aspect-ratio: calc(var(--bg-aspect-ratio) / var(--bg-scale));
-                --bg-gradient-size: calc(var(--bg-scale) * 100%);
-            }
-            :root.loaded {
-                --bg-subtle-1: url('/assets/backgrounds/subtle-1-800w.jpg');
-                --bg-subtle-2: url('/assets/backgrounds/subtle-2-800w.jpg');
-                --bg-image-footer: url('/assets/backgrounds/footer-800w.jpg');
-            }
-
-            @media (min-width: 50em) {
-                :root {
-                    --bg-scale: 1;
-                    --bg-main: url('/assets/backgrounds/main-1440w.jpg');
-                }
-                :root.loaded {
-                    --bg-subtle-1: url('/assets/backgrounds/subtle-1-1440w.jpg');
-                    --bg-subtle-2: url('/assets/backgrounds/subtle-2-1440w.jpg');
-                    --bg-footer: url('/assets/backgrounds/footer-1440w.jpg');
-                }
-            }
-
-            .backgrounds {
-                min-height: 100%;
-                isolation: isolate;
-                background:
-                    /* footer */ var(--bg-footer) bottom center/var(--bg-gradient-size) no-repeat,
-                    /* header 1 */ var(--bg-main-curves) top center/var(--bg-gradient-size) no-repeat,
-                    /* header 2 */ var(--bg-main) top center/var(--bg-gradient-size) no-repeat,
-                    /* base */ var(--gray-999);
-                background-blend-mode:
-                    /* footer */ var(--bg-blend-mode),
-                    /* header 1 */ var(--bg-svg-blend-mode),
-                    /* header 2 */ normal,
-                    /* base */ normal;
-            }
-            
-            @media (forced-colors: active) {
-                /* Deactivate custom backgrounds for high contrast users. */
-                .backgrounds {
-                    background: none;
-                    background-blend-mode: none;
-                    --bg-gradient-size: none;
-                }
-            }
-        </style>
     </body>
 </html>

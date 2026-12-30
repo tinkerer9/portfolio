@@ -10,25 +10,6 @@ interface Props {
 const { href, icon = "arrow-right" } = Astro.props;
 ---
 
-<a href={href}>
+<a class="interactive-underline mt-2 flex items-center gap-[0.2em]" href={href}>
     <slot /> <Icon {icon} size="1.33em" />
 </a>
-
-<style>
-    a {
-        display: flex;
-        align-items: center;
-        gap: 0.2em;
-
-        margin-top: 0.5rem;
-
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    a:hover,
-    a:focus-visible {
-        text-decoration-color: currentColor;
-    }
-</style>

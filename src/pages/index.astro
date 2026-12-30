@@ -24,33 +24,34 @@ const projectsHidden = projects.length - shownProjects.length;
     image="/assets/portrait.jpg"
     imageAlt="Portrait of Max Parisi"
 >
-    <div class="stack gap-20 lg:gap-48">
-        <div class="wrapper stack gap-8 lg:gap-20">
-            <header class="hero">
+    <div class="flex flex-col gap-20 lg:gap-48">
+        <div class="site-wrapper flex flex-col gap-8 lg:gap-20">
+            <header class="flex flex-col items-center gap-8 lg:grid lg:grid-cols-[6fr_4fr] lg:gap-15 lg:px-10">
                 <Hero
                     title="Hello, my name is Max Parisi"
                     tagline="I'm a developer and maker who enjoys turning ideas into real-world projects."
                     align="start"
                 >
-                    <div class="roles">
+                    <div class="mt-2 hidden gap-2 lg:flex">
                         <Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
                         <Pill><Icon icon="student" size="1.33em" /> Student</Pill>
                         <Pill><Icon icon="toolbox" size="1.33em" /> Creator</Pill>
                     </div>
                     
-                    <div class="about-link">
+                    <div class="hidden self-start text-md lg:flex">
                         <MoreLink href="/about">About Me</MoreLink>
                     </div>
                 </Hero>
 
                 <img
+                    class="aspect-square w-[min(100%,30rem)] rounded-3xl object-cover object-top shadow-md lg:aspect-[3/4] lg:rounded-[4.5rem]"
                     alt="Portrait of Max Parisi"
                     width="480"
                     height="620"
                     src="/assets/max/portrait.jpg"
                 />
 
-                <div class="cta about-cta">
+                <div class="w-[min(100%,30rem)] lg:hidden">
                     <CallToAction href="/about">
                         About Me
                         <Icon icon="arrow-right" size="1.2em" />
@@ -61,14 +62,14 @@ const projectsHidden = projects.length - shownProjects.length;
             <Skills />
         </div>
 
-        <main class="wrapper stack gap-20 lg:gap-48">
-            <section class="section with-background with-cta">
-                <header class="section-header stack gap-2 lg:gap-4">
-                    <h3>Recent Projects</h3>
+        <main class="site-wrapper flex flex-col gap-20 lg:gap-48">
+            <section class="with-background relative grid gap-8 lg:grid-cols-[repeat(4,1fr)] lg:gap-20">
+                <header class="mx-auto flex max-w-[50ch] flex-col gap-2 text-center text-md leading-[1.5] text-gray-300 lg:col-span-3 lg:row-start-1 lg:mx-0 lg:justify-self-start lg:gap-4 lg:text-left lg:text-lg">
+                    <h3 class="text-2xl leading-[1.1] lg:text-4xl">Recent Projects</h3>
                     <p>Take a look at some of my projects from the past few years.</p>
                 </header>
 
-                <div class="gallery">
+                <div class="lg:col-span-4 lg:row-start-2">
                     <Grid variant="offset">
                         {
                             shownProjects.map((project: Project) => (
@@ -85,7 +86,7 @@ const projectsHidden = projects.length - shownProjects.length;
                     </Grid>
                 </div>
 
-                <div class="cta">
+                <div class="lg:col-start-4 lg:row-start-1">
                     <CallToAction href="/projects">
                         View All
                         <Icon icon="arrow-right" size="1.2em" />
@@ -95,157 +96,3 @@ const projectsHidden = projects.length - shownProjects.length;
         </main>
     </div>
 </BaseLayout>
-
-<style>
-    /* HERO */
-
-    .hero {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2rem;
-    }
-
-    .roles {
-        display: none;
-    }
-
-    .hero img {
-        width: min(100%, 30rem);
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        object-position: top;
-        border-radius: 1.5rem;
-        box-shadow: var(--shadow-md);
-    }
-
-    .about-cta {
-        width: min(100%, 30rem);
-    }
-
-    .about-link {
-        display: none;
-        font-size: var(--text-md);
-    }
-
-    @media (min-width: 50em) {
-        .hero {
-            display: grid;
-            grid-template-columns: 6fr 4fr;
-            padding-inline: 2.5rem;
-            gap: 3.75rem;
-        }
-
-        .roles {
-            margin-top: 0.5rem;
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .hero img {
-            aspect-ratio: 3 / 4;
-            border-radius: 4.5rem;
-            object-fit: cover;
-        }
-
-        .about-cta {
-            display: none;
-        }
-
-        .about-link {
-            display: flex;
-            align-self: flex-start;
-        }
-    }
-
-    /* MAIN */
-
-    .section {
-        display: grid;
-        gap: 2rem;
-    }
-
-    .section-header {
-        justify-self: center;
-        text-align: center;
-        max-width: 50ch;
-        font-size: var(--text-md);
-        color: var(--gray-300);
-    }
-
-    .section-header h3 {
-        font-size: var(--text-2xl);
-    }
-
-    @media (min-width: 50em) {
-        .section {
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
-            gap: 5rem;
-        }
-
-        .section.with-cta {
-            grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
-        }
-
-        .section-header {
-            grid-area: header;
-            font-size: var(--text-lg);
-        }
-
-        .section-header h3 {
-            font-size: var(--text-4xl);
-        }
-
-        .with-cta .section-header {
-            justify-self: flex-start;
-            text-align: left;
-        }
-
-        .gallery {
-            grid-area: gallery;
-        }
-
-        .cta {
-            grid-area: cta;
-        }
-    }
-
-    /* BACKGROUNDS */
-
-    .with-background {
-        position: relative;
-    }
-
-    .with-background::before {
-        --hero-bg: var(--bg-subtle-2);
-
-        content: '';
-        position: absolute;
-        pointer-events: none;
-        left: 50%;
-        width: 100vw;
-        aspect-ratio: calc(2.25 / var(--bg-scale));
-        top: 0;
-        transform: translateY(-75%) translateX(-50%);
-        background:
-            var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-            var(--gray-999);
-        background-blend-mode: normal;
-        mix-blend-mode: var(--bg-blend-mode);
-        z-index: -1;
-    }
-
-    .with-background.bg-variant::before {
-        --hero-bg: var(--bg-subtle-1);
-    }
-
-    @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
-        .with-background {
-            background: none;
-            background-blend-mode: none;
-            --bg-gradient-size: none;
-        }
-    }
-</style>

@@ -10,13 +10,14 @@ import MoreLink from '../../components/MoreLink.astro';
     image="/assets/skiing.jpg"
     imageAlt="A picture of Max ski racing"
 >
-    <div class="stack gap-20">
-        <main class="wrapper about">
+    <div class="flex flex-col gap-20">
+        <main class="site-wrapper flex flex-col gap-14 lg:grid lg:grid-cols-[1fr_60%_1fr] lg:[&>*:first-child]:col-start-2">
             <Hero
                 title="About Me"
                 tagline="A little more about me, my interests, and the things I love creating."
             >
                 <img
+                    class="mt-6 rounded-3xl shadow-md"
                     width="1553"
                     height="873"
                     src="/assets/max/skiing.jpg"
@@ -24,9 +25,9 @@ import MoreLink from '../../components/MoreLink.astro';
                 />
             </Hero>
 
-            <section>
-                <h2 class="section-title">About Me</h2>
-                <div class="content">
+            <section class="flex flex-col gap-2 text-gray-200 lg:contents lg:text-lg lg:leading-[1.5]">
+                <h2 class="text-xl leading-[1.1] text-gray-0 lg:col-start-1">About Me</h2>
+                <div class="lg:col-start-2 lg:col-span-2">
                     <p>
                         Hi! I'm Max, a developer, maker, and photographer who loves turning ideas into reality.
                         Whether I'm writing code, designing hardware, or working behind a camera, I enjoy creating
@@ -42,9 +43,9 @@ import MoreLink from '../../components/MoreLink.astro';
                     </p>
                 </div>
             </section>
-            <section>
-                <h2 class="section-title">Skills</h2>
-                <div class="content">
+            <section class="flex flex-col gap-2 text-gray-200 lg:contents lg:text-lg lg:leading-[1.5]">
+                <h2 class="text-xl leading-[1.1] text-gray-0 lg:col-start-1">Skills</h2>
+                <div class="lg:col-start-2 lg:col-span-2">
                     <p>
                         I have experience developing full-stack web applications with JavaScript and Node.js,
                         creating responsive user interfaces and reliable backend services. I'm passionate about 
@@ -57,9 +58,9 @@ import MoreLink from '../../components/MoreLink.astro';
                     <MoreLink href="/about/languages">Languages</MoreLink>
                 </div>
             </section>
-            <section>
-                <h2 class="section-title">Interests</h2>
-                <div class="content">
+            <section class="flex flex-col gap-2 text-gray-200 lg:contents lg:text-lg lg:leading-[1.5]">
+                <h2 class="text-xl leading-[1.1] text-gray-0 lg:col-start-1">Interests</h2>
+                <div class="lg:col-start-2 lg:col-span-2">
                     <p>
                         I enjoy building projects that solve real problems or create unique experiences. Some of
                         my favorite projects include custom web applications, smart home integrations with Home
@@ -72,61 +73,3 @@ import MoreLink from '../../components/MoreLink.astro';
         </main>
     </div>
 </BaseLayout>
-
-<style>
-    .about {
-        display: flex;
-        flex-direction: column;
-        gap: 3.5rem;
-    }
-
-    img {
-        margin-top: 1.5rem;
-        border-radius: 1.5rem;
-        box-shadow: var(--shadow-md);
-    }
-
-    section {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        color: var(--gray-200);
-    }
-
-    .section-title {
-        grid-column-start: 1;
-        font-size: var(--text-xl);
-        color: var(--gray-0);
-    }
-
-    .content {
-        grid-column: 2 / 4;
-    }
-
-    .content :global(a) {
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    .content :global(a:hover),
-    .content :global(a:focus-visible) {
-        text-decoration-color: currentColor;
-    }
-
-    @media (min-width: 50em) {
-        .about {
-            display: grid;
-            grid-template-columns: 1fr 60% 1fr;
-        }
-
-        .about > :global(:first-child) {
-            grid-column-start: 2;
-        }
-
-        section {
-            display: contents;
-            font-size: var(--text-lg);
-        }
-    }
-</style>

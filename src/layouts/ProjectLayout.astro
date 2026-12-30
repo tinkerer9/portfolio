@@ -1,5 +1,4 @@
 ---
-import '../styles/markdown.css';
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
@@ -26,13 +25,13 @@ const { Content } = await render(project);
     markdown={markdown}
     noindex={project.data.noindex}
 >
-    <div class="stack gap-15">
-        <header>
-            <div class="wrapper stack gap-2">
-                <a class="back-link" href="/projects"><Icon icon="arrow-left" /> Projects</a>
+    <div class="flex flex-col gap-15">
+        <header class="border-b border-gray-800 pb-10">
+            <div class="site-wrapper flex flex-col gap-2">
+                <a class="interactive-underline hidden items-center gap-1 self-start lg:flex" href="/projects"><Icon icon="arrow-left" /> Projects</a>
                 <Hero title={project.data.title} align="start">
-                    <div class="details">
-                        <p class="description">{project.data.description}</p>
+                    <div class="flex flex-col items-center justify-between gap-6 p-2 lg:flex-row lg:gap-10">
+                        <p class="text-balance text-lg leading-[1.5]">{project.data.description}</p>
                         { project.data.link && (
                             <Pill href={project.data.link?.href} target="_blank" rel="noopener noreferrer">
                                 {project.data.link?.label}
@@ -44,9 +43,9 @@ const { Content } = await render(project);
             </div>
         </header>
         
-        <main class="wrapper">
-            <div class="stack gap-10 content">
-                <img src={project.data.image.path} alt={project.data.image.alt || ''} />
+        <main class="site-wrapper">
+            <div class="mx-auto flex max-w-[65ch] flex-col gap-10">
+                <img class="mb-4 rounded-3xl border border-gray-800 bg-gradient-subtle shadow-sm" src={project.data.image.path} alt={project.data.image.alt || ''} />
                 <div class="markdown">
                     <Content />
                 </div>
@@ -54,74 +53,9 @@ const { Content } = await render(project);
         </main>
 
         { project.data.comments && (
-            <section class="wrapper comments">
+            <section class="site-wrapper">
                 <Comments />
             </section>
         )}
     </div>
 </BaseLayout>
-
-<style>
-    header {
-        padding-bottom: 2.5rem;
-        border-bottom: 1px solid var(--gray-800);
-    }
-
-    .back-link {
-        display: none;
-    }
-
-    .details {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-        padding: 0.5rem;
-    }
-
-    .description {
-        /* max-width: 54ch; */
-        font-size: var(--text-lg);
-        text-wrap: balance;
-    }
-
-    .content {
-        max-width: 65ch;
-        margin-inline: auto;
-    }
-
-    .content > img {
-        margin-bottom: 1rem;
-    }
-
-    .content > img {
-        border: 1px solid var(--gray-800);
-        border-radius: 1.5rem;
-        background: var(--gradient-subtle);
-        box-shadow: var(--shadow-sm);
-    }
-
-    .back-link {
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    .back-link:hover,
-    .back-link:focus-visible {
-        text-decoration-color: currentColor;
-    }
-
-    @media (min-width: 50em) {
-        .back-link {
-            display: block;
-            align-self: flex-start;
-        }
-
-        .details {
-            flex-direction: row;
-            gap: 2.5rem;
-        }
-    }
-</style>

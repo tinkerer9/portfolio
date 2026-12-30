@@ -1,5 +1,4 @@
 ---
-import '../styles/markdown.css';
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Comments from '../components/Comments.astro';
@@ -14,9 +13,9 @@ const { frontmatter } = Astro.props;
     imageAlt={frontmatter.image?.alt}
     noindex={frontmatter.noindex}
 >
-    <div class="stack gap-15">
+    <div class="flex flex-col gap-15">
         <header>
-            <div class="wrapper stack gap-2">
+            <div class="site-wrapper flex flex-col gap-2">
                 <Hero
                     title={frontmatter.title}
                     tagline={frontmatter.description}
@@ -24,9 +23,9 @@ const { frontmatter } = Astro.props;
             </div>
         </header>
         
-        <main class="wrapper">
-            <div class="stack gap-10 content">
-                { frontmatter.image && <img src={frontmatter.image.path} alt={frontmatter.image.alt || ''} /> }
+        <main class="site-wrapper">
+            <div class="mx-auto flex max-w-[65ch] flex-col gap-10">
+                { frontmatter.image && <img class="mb-4" src={frontmatter.image.path} alt={frontmatter.image.alt || ''} /> }
                 <div class="markdown">
                     <slot />
                 </div>
@@ -34,20 +33,9 @@ const { frontmatter } = Astro.props;
         </main>
 
         { frontmatter.comments !== false && (
-            <section class="wrapper comments">
+            <section class="site-wrapper">
                 <Comments />
             </section>
         )}
     </div>
 </BaseLayout>
-
-<style>
-    .content {
-        max-width: 65ch;
-        margin-inline: auto;
-    }
-
-    .content > img {
-        margin-bottom: 1rem;
-    }
-</style>

@@ -4,81 +4,19 @@ import { socials } from '../data/socials';
 const year = new Date().getFullYear();
 ---
 
-<footer>
-    <div class="group">
+<footer class="mt-auto flex flex-col gap-5 px-8 py-12 text-center text-sm leading-[1.5] text-gray-400 lg:flex-row lg:justify-between lg:px-20 lg:py-10">
+    <div class="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:gap-4">
         <p>&copy; {year} Max Parisi</p>
     </div>
-    <p class="links">
-        <a href="/about">About</a>
-        <a href="mailto:max@maxparisi.me">Contact</a>
+    <p class="flex flex-wrap justify-center gap-4 lg:justify-end print:hidden">
+        <a class="interactive-underline footer-link" href="/about">About</a>
+        <a class="interactive-underline footer-link" href="mailto:max@maxparisi.me">Contact</a>
         {
             socials.map(({ href, label }) => (
-                <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                <a class="interactive-underline footer-link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
             ))
         }
-        <a href="/projects/rss.xml">Feed</a>
-        <a href="/sitemap.xml">Sitemap</a>
+        <a class="interactive-underline footer-link" href="/projects/rss.xml">Feed</a>
+        <a class="interactive-underline footer-link" href="/sitemap.xml">Sitemap</a>
     </p>
 </footer>
-
-<style>
-    footer {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-        margin-top: auto;
-        padding: 3rem 2rem 3rem;
-        text-align: center;
-        color: var(--gray-400);
-        font-size: var(--text-sm);
-    }
-
-    footer a {
-        color: var(--gray-400);
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    footer a:hover,
-    footer a:focus-visible {
-        text-decoration-color: currentColor;
-    }
-
-    .group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .links {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    @media (min-width: 50em) {
-        footer {
-            flex-direction: row;
-            justify-content: space-between;
-            padding: 2.5rem 5rem;
-        }
-
-        .group {
-            flex-direction: row;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .links {
-            justify-content: flex-end;
-        }
-    }
-
-    @media print {
-        .links {
-            display: none;
-        }
-    }
-</style>

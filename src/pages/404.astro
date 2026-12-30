@@ -24,8 +24,8 @@ const normalizedPages = pages.map((page) => ({
 
 <BaseLayout title="404 | Max Parisi" description="404: Page not found">
     <Hero title="404" tagline="Page Not Found">
-        <div class="suggestion-container" id="container" hidden aria-live="polite">
-            <p>Were you looking for <a id="link"></a>?</p>
+        <div class="mt-2 self-center text-md" id="container" hidden aria-live="polite">
+            <p>Were you looking for <a class="interactive-underline" id="link"></a>?</p>
         </div>
     </Hero>
 </BaseLayout>
@@ -84,22 +84,3 @@ const normalizedPages = pages.map((page) => ({
         container.hidden = false;
     }
 </script>
-
-<style>
-    .suggestion-container {
-        margin-top: 0.5rem;
-        align-self: center;
-        font-size: var(--text-md);
-    }
-
-    .suggestion-container a {
-        text-decoration: 1px solid underline transparent;
-        text-underline-offset: 0.25em;
-        transition: text-decoration-color var(--theme-transition);
-    }
-
-    .suggestion-container a:hover,
-    .suggestion-container a:focus-visible {
-        text-decoration-color: currentColor;
-    }
-</style>
