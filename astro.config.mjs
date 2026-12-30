@@ -4,7 +4,7 @@ import { fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from "@astrojs/markdown-satteri";
-import { externalLinks } from "./src/plugins/externalLinks";
+import { externalLinks, removeMarkdownlint } from "./src/plugins/hastPlugins";
 
 export default defineConfig({
     vite: { plugins: [ tailwindcss() ] },
@@ -34,7 +34,7 @@ export default defineConfig({
     prefetch: { prefetchAll: true },
     markdown: {
         processor: satteri({
-            hastPlugins: [ externalLinks ]
+            hastPlugins: [ externalLinks, removeMarkdownlint ]
         })
     }
 });

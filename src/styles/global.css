@@ -332,6 +332,14 @@
         @apply mt-4;
     }
 
+    .project-markdown > p + p {
+        @apply mt-4;
+    }
+
+    .project-markdown > p:has(> img) {
+        @apply my-10;
+    }
+
     .markdown h1,
     .markdown h2,
     .markdown h3,

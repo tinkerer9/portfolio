@@ -44,9 +44,9 @@ const { Content } = await render(project);
         </header>
         
         <main class="site-wrapper">
-            <div class="mx-auto flex max-w-[65ch] flex-col gap-10">
+            <div class="mx-auto flex max-w-[75ch] flex-col gap-10">
                 <img class="mb-4 rounded-3xl border border-gray-800 bg-gradient-subtle shadow-sm" src={project.data.image.path} alt={project.data.image.alt || ''} />
-                <div class="markdown">
+                <div class="markdown project-markdown">
                     <Content />
                 </div>
             </div>
