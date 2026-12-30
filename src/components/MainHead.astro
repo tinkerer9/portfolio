@@ -72,7 +72,7 @@ const jsonLdString = JSON.stringify(schema);
 { imagePath && <meta name="twitter:image" content={imagePath} /> }
 
 {/* Sitemap and RSS Feed */}
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href="/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title="Subscribe to RSS Feed" href="/projects/rss.xml" />
 { markdown && <link rel="alternate" type="text/markdown" title="LLM-friendly version" href={markdown} /> }
 
@@ -82,26 +82,3 @@ const jsonLdString = JSON.stringify(schema);
 
 {/* JSON-LD Schema */}
 <script type="application/ld+json" set:html={jsonLdString} />
-
-{/* Console Easter Egg */}
-<script>
-    console.log(
-        [
-            "%c👋 Hey there!%c",
-            "",
-            "Looks like you've found the console.",
-            "",
-            "Most people see my portfolio...",
-            "but you took a look under the hood.",
-            "",
-            "Interested in how it works?",
-            "Check out the source code at",
-            "https://github.com/tinkerer9/portfolio",
-            "",
-            "Have fun!",
-            "Max"
-        ].join('\n'),
-        'font-size: 24px; font-family: "Rubik"; font-weight: 500;',
-        'font-size: 16px; font-family: "Public Sans";'
-    );
-</script>

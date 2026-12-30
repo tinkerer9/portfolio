@@ -4,7 +4,7 @@ description: >-
   I was jealous of all the other Max Parisi's on Google.
   So I made a website to show that I exist, too.
 date: 2026-07-04
-updated: 2026-09-09
+updated: 2026-12-30
 image:
   path: /assets/projects/portfolio/homepage.jpg
   alt: A screenshot of maxparisi.me, my portfolio
@@ -103,13 +103,6 @@ Just by creating a [`<Comments />`](/github/portfolio/blob/main/src/components/C
 Because it is based on GitHub Discussions, I can moderate and remove comments that don't belong on my portfolio.
 
 Try it out at the bottom of this page!
-
-## Easter Eggs
-
-I have (at least) two easter eggs hidden on my website&mdash;they work on any page, so they shouldn't be too find to hard.
-If you want a challenge, try to find them without looking at any source code&mdash;not even the HTML!
-
-Because they're supposed to be secret, I'm not going to share them here, but feel free to comment below if you find them!
 
 ## 404 Page
 

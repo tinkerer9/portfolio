@@ -1,5 +1,5 @@
-# Fonts (365 days)
-/fonts/*.woff2
+# Assets (365 days)
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Backgrounds (7 days)
@@ -7,8 +7,6 @@
   Cache-Control: public, max-age=604800
 
 # Favicons (7 days)
-/favicon.svg
-  Cache-Control: public, max-age=604800
 /favicon-96x96.png
   Cache-Control: public, max-age=604800
 /apple-touch-icon.png
