@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { getSchema } from "../utils/schema";
+import { Font } from 'astro:assets';
 
 interface Props {
     title: string;
@@ -76,8 +77,8 @@ const jsonLdString = JSON.stringify(schema);
 { markdown && <link rel="alternate" type="text/markdown" title="LLM-friendly version" href={markdown} /> }
 
 {/* Preloading */}
-<link rel="preload" href="/fonts/rubik-600.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+<Font cssVariable="--font-public-sans" preload />
+<Font cssVariable="--font-rubik" preload />
 
 {/* JSON-LD Schema */}
 <script type="application/ld+json" set:html={jsonLdString} />
