@@ -16,14 +16,14 @@ export const externalLinks = defineHastPlugin({
 
 export const removeMarkdownlint = defineHastPlugin({
     name: "remove-markdownlint",
-    comment(node) {
-        if (node.value.trim().startsWith("markdownlint")) return false as never;
+    comment(node, ctx) {
+        if (node.value.trim().startsWith("markdownlint")) ctx.removeNode(node);
     },
-    raw(node) {
+    raw(node, ctx) {
         const trimmed = node.value.trim();
         if (trimmed.startsWith("<!--") && trimmed.endsWith("-->")) {
             const inner = trimmed.slice(4, -3).trim();
-            if (inner.startsWith("markdownlint")) return false as never;
+            if (inner.startsWith("markdownlint")) ctx.removeNode(node);
         }
     },
 });
