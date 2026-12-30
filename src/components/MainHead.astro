@@ -28,11 +28,11 @@ const schema = getSchema({
 const jsonLdString = JSON.stringify(schema);
 ---
 
-<!-- Essential Elements -->
+{/* Essential Elements */}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- Basic Meta Tags -->
+{/* Basic Meta Tags */}
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="application-name" content="Max Parisi" />
@@ -40,21 +40,21 @@ const jsonLdString = JSON.stringify(schema);
 <link rel="canonical" href={canonical ?? url} />
 { noindex && <meta name="robots" content="noindex" /> }
 
-<!-- Favicon -->
+{/* Favicons */}
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content="Max Parisi" />
 <link rel="manifest" href="/manifest.json" />
 
-<!-- Theme Color -->
+{/* Theme Color */}
 <meta name="theme-color" content="#7611a6" />
 <meta name="color-scheme" content="only light" />
 
-<!-- Software Attribution -->
+{/* Software Attribution */}
 <meta name="generator" content={Astro.generator} />
 
-<!-- OpenGraph Metadata -->
+{/* OpenGraph Metadata */}
 <meta property="og:url" content={url} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={title} />
@@ -64,25 +64,25 @@ const jsonLdString = JSON.stringify(schema);
 { imagePath && <meta property="og:image" content={imagePath} /> }
 { imageAlt && <meta property="og:image:alt" content={imageAlt} /> }
 
-<!-- Twitter Cards -->
+{/* Twitter Cards */}
 <meta name="twitter:card" content={imagePath ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 { imagePath && <meta name="twitter:image" content={imagePath} /> }
 
-<!-- Sitemap and RSS Feed -->
+{/* Sitemap and RSS Feed */}
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title="Subscribe to RSS Feed" href="/projects/rss.xml" />
 { markdown && <link rel="alternate" type="text/markdown" title="LLM-friendly version" href={markdown} /> }
 
-<!-- Preloading -->
+{/* Preloading */}
 <link rel="preload" href="/fonts/rubik-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin />
 
-<!-- JSON-LD Schema -->
+{/* JSON-LD Schema */}
 <script type="application/ld+json" set:html={jsonLdString} />
 
-<!-- Console Easter Egg -->
+{/* Console Easter Egg */}
 <script>
     console.log(
         [
