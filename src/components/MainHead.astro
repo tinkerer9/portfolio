@@ -35,12 +35,11 @@ const optimizedImage = image && await getImage({
     format: "jpeg",
     quality: 85
 });
-const fallbackImageUrl = new URL("/preview.png", Astro.site);
-const imageUrl = optimizedImage
+const ogImage = optimizedImage
     ? new URL(optimizedImage.src, Astro.site).href
-    : fallbackImageUrl.href;
-const imageType = optimizedImage ? "image/jpeg" : "image/png";
-const openGraphImageAlt = imageAlt ?? (
+    : new URL("/preview.png", Astro.site).href;
+const ogImageType = optimizedImage ? "image/jpeg" : "image/png";
+const ogImageAlt = imageAlt ?? (
     !image ? "A screenshot of Max Parisi's portfolio homepage" : undefined
 );
 ---
@@ -78,21 +77,21 @@ const openGraphImageAlt = imageAlt ?? (
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content="Max Parisi" />
 <meta property="og:locale" content="en_US" />
-{ imageUrl && <>
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:type" content={imageType} />
+{ ogImage && <>
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content={ogImageType} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    { openGraphImageAlt && <meta property="og:image:alt" content={openGraphImageAlt} /> }
+    { ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} /> }
 </> }
 
 {/* Twitter Cards */}
-<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{ imageUrl && <>
-    <meta name="twitter:image" content={imageUrl} />
-    { openGraphImageAlt && <meta name="twitter:image:alt" content={openGraphImageAlt} /> }
+{ ogImage && <>
+    <meta name="twitter:image" content={ogImage} />
+    { ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} /> }
 </> }
 
 {/* Sitemap and RSS Feed */}
