@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import Konami from './Konami.astro';
 import { socials } from '../data/socials';
 
 const textLinks: { label: string; href: string }[] = [
@@ -20,9 +19,7 @@ const isCurrentPage = (href: string) => {
 <nav class="relative z-[9999] mb-14 font-brand font-medium lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4 lg:px-20 lg:py-10">
     <div class="flex justify-between gap-2 p-6 lg:p-0">
         <a href="/" class="flex items-center gap-2 leading-[1.1] text-gray-0 no-underline lg:text-lg">
-            <Konami>
-                <Icon icon="terminal-window" color="var(--color-accent-regular)" size="1.6em" gradient />
-            </Konami>
+            <Icon icon="terminal-window" color="var(--color-accent-regular)" size="1.6em" gradient />
             Max Parisi
         </a>
         <menu-button>
