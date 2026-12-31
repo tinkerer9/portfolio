@@ -8,7 +8,7 @@ It was based on the Astro [Portfolio Theme](https://astro.build/themes/details/p
 <!-- markdownlint-disable MD033 -->
 <div align="center">
   <a href="https://maxparisi.me">
-    <img src="docs/assets/screenshot.jpg" width="100%" alt="Portfolio homepage screenshot">
+    <img src="https://maxparisi.me/preview.png" width="100%" alt="Portfolio homepage screenshot">
   </a>
 </div>
 <!-- markdownlint-enable MD033 -->
@@ -29,7 +29,7 @@ My portfolio has various pages; here are a few:
 
 ### Open Graph Images
 
-The `/opengraph.png` Worker route uses Cloudflare Browser Run to capture the homepage as a 1200×630 PNG when requested. It renders the homepage on the same deployment, then caches the image by the built homepage version. The Worker uses a `BROWSER` binding, so no API token is needed. Pages with their own image continue to use it.
+The `/preview.png` Worker route uses Cloudflare Browser Run to capture the rendered homepage as a 1200&times;630 PNG when first requested. It reuses the cached image on later requests, including after deploys, so the preview may be outdated. The Worker uses a `BROWSER` binding, so no API token is needed. Pages with their own image continue to use it.
 
 ### Layouts
 

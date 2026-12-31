@@ -35,8 +35,7 @@ const optimizedImage = image && await getImage({
     format: "jpeg",
     quality: 85
 });
-const fallbackImageUrl = new URL("/opengraph.png", Astro.site);
-fallbackImageUrl.searchParams.set("v", new Date().toISOString());
+const fallbackImageUrl = new URL("/preview.png", Astro.site);
 const imageUrl = optimizedImage
     ? new URL(optimizedImage.src, Astro.site).href
     : fallbackImageUrl.href;
