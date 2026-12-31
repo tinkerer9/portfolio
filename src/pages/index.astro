@@ -82,7 +82,7 @@ const projectsHidden = projects.length - shownProjects.length;
                             ))
                         }
                         { projectsHidden > 0 && (
-                            <MoreLink href="/projects">
+                            <MoreLink href="/projects" class="hidden lg:block">
                                 {projectsHidden} more {projectsHidden === 1 ? "project" : "projects"}
                             </MoreLink>
                         ) }
