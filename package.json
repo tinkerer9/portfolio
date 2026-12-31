@@ -8,19 +8,23 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "npm run build && wrangler dev",
+    "preview": "npm run build && astro preview",
+    "deploy": "npm run build && cf deploy --prebuilt",
     "astro": "astro",
-    "types": "wrangler types && astro sync",
-    "deploy": "npm run build && wrangler deploy"
+    "types": "astro sync && cf workers types",
+    "generate-types": "cf workers types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.0",
-    "@astrojs/markdown-satteri": "^0.4.0",
-    "astro": "^7.3.1"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "astro": "^7.5.6",
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "wrangler": "^4.129.0"
+    "cf": "^1.4.0",
+    "tailwindcss": "^4.3.5"
   }
 }

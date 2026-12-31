@@ -4,12 +4,12 @@ import { type CollectionEntry, getCollection } from "astro:content";
 type Project = CollectionEntry<'projects'>;
 
 function escapeXml(text: string) {
-    return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
+    return text // https://github.com/withastro/astro/issues/17697
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&apos;');
 }
 
 export async function GET(context: { site: URL }) {
