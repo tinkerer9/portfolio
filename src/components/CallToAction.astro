@@ -1,9 +1,16 @@
 ---
+import Icon from './Icon.astro';
+import { iconPaths } from '../data/icons';
+
 interface Props {
     href: string;
+    icon?: keyof typeof iconPaths;
 }
 
-const { href } = Astro.props;
+const { href, icon } = Astro.props;
 ---
 
-<a class="call-to-action" href={href}><slot /></a>
+<a class="call-to-action" href={href}>
+    <slot />
+    { icon && <Icon icon={icon} size="1.2em" /> }
+</a>
