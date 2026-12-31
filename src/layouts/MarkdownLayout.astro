@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Comments from '../components/Comments.astro';
@@ -9,8 +10,6 @@ const { frontmatter } = Astro.props;
 <BaseLayout
     title={`${frontmatter.title} | Max Parisi`}
     description={frontmatter.description}
-    image={frontmatter.image?.path}
-    imageAlt={frontmatter.image?.alt}
     noindex={frontmatter.noindex}
 >
     <div class="flex flex-col gap-15">
@@ -25,7 +24,7 @@ const { frontmatter } = Astro.props;
         
         <main class="site-wrapper">
             <div class="mx-auto flex max-w-[65ch] flex-col gap-10">
-                { frontmatter.image && <img class="mb-4" src={frontmatter.image.path} alt={frontmatter.image.alt || ''} /> }
+                { frontmatter.image && <Image class="mb-4" src={frontmatter.image.src} alt={frontmatter.image.alt || ''} /> }
                 <div class="markdown">
                     <slot />
                 </div>

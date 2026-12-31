@@ -6,15 +6,11 @@
 /sports /about/athletics 301
 /about/sports /about/athletics 301
 /languages /about/languages 301
-/logo /logos/color.png 302
 
 # RSS and Sitemap
 /rss.xml /projects/rss.xml 302
 /sitemap-index.xml /sitemap.xml 301
 /sitemap-0.xml /sitemap.xml 301
-
-# Other Domains
-/photos https://photos.maxparisi.me 301
 
 # Social Profiles
 /gh https://github.com/tinkerer9 301
@@ -23,11 +19,6 @@
 /makerworld https://makerworld.com/en/@Makermax101 301
 /arduino https://forum.arduino.cc/u/makermax101 301
 /orcid https://orcid.org/0009-0008-6628-7231 301
-
-# Repositories
-/ck https://github.com/tinkerer9/collabokeys 301
-/collabokeys https://github.com/tinkerer9/collabokeys 301
-/source https://github.com/tinkerer9/portfolio 301
 
 # Miscellaneous
 /ssss https://drive.google.com/drive/folders/1ylqQFXhe_7NvsoO0uWknrGVcaW3qoAWW?usp=sharing 302

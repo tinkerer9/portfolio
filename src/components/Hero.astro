@@ -10,8 +10,12 @@ const { align = 'center', tagline, title } = Astro.props;
 
 <div class:list={['flex flex-col gap-4 text-center text-lg leading-[1.5] lg:text-xl', align === 'start' && 'lg:text-left']}>
     <div class="flex flex-col gap-2">
-        <h1 class="mx-auto max-w-[37ch] text-balance text-3xl leading-[1.1] text-gray-0 lg:mx-0 lg:text-5xl">{title}</h1>
-        { tagline && <p class="mx-auto max-w-[37ch] text-balance lg:mx-0">{tagline}</p> }
+        <h1
+            class:list={['mx-auto max-w-[37ch] text-balance text-3xl leading-[1.1] text-gray-0 lg:text-5xl', align === 'start' && 'lg:mx-0']}
+        >{title}</h1>
+        { tagline && (
+            <p class:list={[ 'mx-auto max-w-[37ch] text-balance', align === 'start' && 'lg:mx-0' ]}>{tagline}</p>
+        )}
     </div>
     <slot />
 </div>

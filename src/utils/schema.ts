@@ -45,7 +45,7 @@ export function getSchema({ title, description, site, pathname }: SchemaProps) {
                 "@id": personId,
                 "name": "Max Parisi",
                 "url": base,
-                "image": new URL("/assets/max/portrait.jpg", base).href,
+                // "image": new URL("/assets/max/portrait.jpg", base).href,
                 "sameAs": socials.map(({ href }) => href)
             },
             {

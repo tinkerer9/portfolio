@@ -5,7 +5,7 @@ description: >-
 date: 2024-04-08
 updated: 2026-09-09
 image:
-  path: /assets/projects/eclipse-photography/photo.jpg
+  src: ../../assets/projects/eclipse-photography/photo.jpg
   alt: A picture of a partial solar eclipse.
 ---
 
@@ -33,7 +33,7 @@ A camera, of course!
 I then put my eclipse glasses against my mom's phone, trying to take a picture of the eclipse.
 But it didn't work.
 
-![A burry image of a solar eclipse taken from eclipse glasses against a phone's camera](/assets/projects/eclipse-photography/phone.jpg)
+![A burry image of a solar eclipse taken from eclipse glasses against a phone's camera](../../assets/projects/eclipse-photography/phone.jpg)
 
 The sun was just a blurry blob.
 I couldn't even see the missing chunk.
@@ -42,7 +42,7 @@ How could I make this better?
 Later that day, I was looking at the photos of the view that morning.
 There it was&mdash;a sharp reflection of the sun.
 
-![A view from a mountain with a partial sun in the reflection](/assets/projects/eclipse-photography/view.jpg)
+![A view from a mountain with a partial sun in the reflection](../../assets/projects/eclipse-photography/view.jpg)
 
 Look at the bottom-left of this photo, just underneath the lake.
 See it?
@@ -68,7 +68,7 @@ I then 3D-printed a mount that would hold the square filter to my camera lens, a
 
 I also bought a [remote camera trigger](https://www.amazon.com/dp/B071D9Y331) and hooked up my camera's HDMI output to a portable monitor, and I was ready for the big day.
 
-![A camera on top of a roof for taking pictures of eclipses](/assets/projects/eclipse-photography/setup.jpg)
+![A camera on top of a roof for taking pictures of eclipses](../../assets/projects/eclipse-photography/setup.jpg)
 
 The morning of **April 8th, 2024**, I brought up my camera supplies I had already prepared up to my roof.
 
@@ -78,7 +78,7 @@ Just like the first eclipse, I could do nothing but wait.
 But unlike that first eclipse, I could just look at the monitor to see if the eclipse had started.
 I also used the [Time and Date](https://www.timeanddate.com/eclipse/) website to generate a schedule to see when different stages of the eclipse.
 
-![A small chunk taken out of the sun's disk](/assets/projects/eclipse-photography/initial.jpg)
+![A small chunk taken out of the sun's disk](../../assets/projects/eclipse-photography/initial.jpg)
 
 Just like before, there it was&mdash;an, easier to see, chunk taken out of the sun.
 With the exception of the incredibly dirty screen, this was an amazing sight.
@@ -89,7 +89,7 @@ I expected a larger audience, but having only shared the livestream with a few o
 Precisely **11 hours, 13 minutes, and 28 seconds** after midnight, the sun had reached **maximum eclipse**.
 Although I wasn't in Texas, where the total eclipse was, I was amazed by the sight.
 
-![A small chunk taken out of the sun's disk](/assets/projects/eclipse-photography/full.jpg)
+![A small chunk taken out of the sun's disk](../../assets/projects/eclipse-photography/full.jpg)
 
 I knew that would be a once-in-a-lifetime sight and I was incredibly proud with the results.
 Okay, there will be another [partial solar eclipse](https://www.timeanddate.com/eclipse/solar/2029-january-14) in **2029**, and I'll make sure to get photos of that too.

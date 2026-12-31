@@ -8,7 +8,7 @@ It was based on the Astro [Portfolio Theme](https://astro.build/themes/details/p
 <!-- markdownlint-disable MD033 -->
 <div align="center">
   <a href="https://maxparisi.me">
-    <img src="public/assets/screenshot.jpg" width="100%" alt="Portfolio homepage screenshot">
+    <img src="src/assets/screenshot.jpg" width="100%" alt="Portfolio homepage screenshot">
   </a>
 </div>
 <!-- markdownlint-enable MD033 -->

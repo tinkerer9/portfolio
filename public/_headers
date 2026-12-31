@@ -2,10 +2,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Backgrounds (7 days)
-/assets/backgrounds/*
-  Cache-Control: public, max-age=604800
-
 # Favicons (7 days)
 /favicon-96x96.png
   Cache-Control: public, max-age=604800

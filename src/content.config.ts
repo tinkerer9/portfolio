@@ -8,13 +8,13 @@ export const collections = {
             base: './src/content/projects',
             pattern: [ '**/*.md', '!**/_*/**', '!**/_*.md' ]
         }),
-        schema: z.object({
+        schema: ({ image }) => z.object({
             title: z.string(),
             description: z.string(),
             date: z.coerce.date(),
             updated: z.coerce.date(),
             image: z.object({
-                path: z.string(),
+                src: image(),
                 alt: z.string().optional()
             }),
             link: z.object({

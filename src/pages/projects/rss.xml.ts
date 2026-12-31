@@ -1,3 +1,4 @@
+import { getImage } from 'astro:assets';
 import { type CollectionEntry, getCollection } from "astro:content";
 
 type Project = CollectionEntry<'projects'>;
@@ -32,11 +33,6 @@ export async function GET(context: { site: URL }) {
     <title>Max Parisi's Projects</title>
     <description>Get updated about Max's latest projects.</description>
     <link>${escapeXml(`${site}/projects`)}</link>
-    <image>
-      <url>${escapeXml(`${site}/logos/color.png`)}</url>
-      <title>Max Parisi</title>
-      <link>${escapeXml(site)}</link>
-    </image>
     <language>en-us</language>
     <dc:creator>Max Parisi</dc:creator>
     <dc:publisher>Max Parisi</dc:publisher>
@@ -45,8 +41,10 @@ export async function GET(context: { site: URL }) {
     <atom:link href="${escapeXml(`${site}/projects`)}" rel="alternate" type="text/html" />
     <lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>
     <ttl>60</ttl>
-${projects
-    .map((project: Project) => `\
+${(await Promise.all(projects.map(async (project: Project) => {
+    const image = await getImage({ src: project.data.image.src });
+
+    return `\
     <item>
       <title>${escapeXml(project.data.title)}</title>
       <link>${escapeXml(`${site}/projects/${project.id}`)}</link>
@@ -54,13 +52,12 @@ ${projects
       <pubDate>${project.data.date.toUTCString()}</pubDate>
       <description>${escapeXml(project.data.description)}</description>
       <dc:creator>Max Parisi</dc:creator>
-      <media:content url="${escapeXml(`${site}${project.data.image.path}`)}" medium="image">
+      <media:content url="${escapeXml(new URL(image.src, site).href)}" medium="image">
         <media:title>${escapeXml(project.data.title)}</media:title>
 ${project.data.image.alt ? `        <media:description type="plain">${escapeXml(project.data.image.alt)}</media:description>` : ""}
       </media:content>
-    </item>`
-    )
-    .join("\n")}
+    </item>`;
+}))).join("\n")}
   </channel>
 </rss>
 `;

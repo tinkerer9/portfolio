@@ -6,16 +6,12 @@ import { Font } from 'astro:assets';
 interface Props {
     title: string;
     description: string;
-    image?: string;
-    imageAlt?: string;
     noindex?: boolean;
     canonical?: string;
     markdown?: string;
 }
 
-const { title, description, image, imageAlt, noindex, canonical, markdown } = Astro.props;
-
-const imagePath = image ? new URL(image, Astro.site).href : null;
+const { title, description, noindex, canonical, markdown } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -62,14 +58,13 @@ const jsonLdString = JSON.stringify(schema);
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content="Max Parisi" />
 <meta property="og:locale" content="en_US" />
-{ imagePath && <meta property="og:image" content={imagePath} /> }
-{ imageAlt && <meta property="og:image:alt" content={imageAlt} /> }
+{/* OG image metadata is disabled until image URLs are configured for imported assets. */}
 
 {/* Twitter Cards */}
-<meta name="twitter:card" content={imagePath ? "summary_large_image" : "summary"} />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{ imagePath && <meta name="twitter:image" content={imagePath} /> }
+{/* Twitter image metadata is disabled until image URLs are configured for imported assets. */}
 
 {/* Sitemap and RSS Feed */}
 <link rel="sitemap" href="/sitemap.xml" />

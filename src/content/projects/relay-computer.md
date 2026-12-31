@@ -6,7 +6,7 @@ description: >-
 date: 2026-05-18
 updated: 2026-09-09
 image:
-  path: /assets/projects/relay-computer/pcb.jpg
+  src: ../../assets/projects/relay-computer/pcb.jpg
   alt: A green printed circuit board for a relay computer
 link:
   href: https://github.com/tinkerer9/relay-computer
@@ -47,7 +47,7 @@ I gathered information from various sources, such as [relaiscomputer.nl](https:/
 
 I learned how to connect relays together to make an [**Full Adder**](https://www.geeksforgeeks.org/digital-logic/full-adder-in-digital-logic/), which takes three binary inputs and calculates two ouputs.
 
-![A circuit diagram for a full adder made out of relays](/assets/projects/relay-computer/full-adder.jpg)
+![A circuit diagram for a full adder made out of relays](../../assets/projects/relay-computer/full-adder.jpg)
 <!-- markdownlint-disable-next-line MD033 -->
 <small>**Image Credit:** [Jeroen Brinkman](https://www.relaiscomputer.nl)</small>
 
@@ -69,7 +69,7 @@ After testing many equations, both addtion and subtraction, and comparing the bi
 
 ### Circuit Board
 
-![A printed circuit board in KiCad on a laptop](/assets/projects/relay-computer/kicad.jpg)
+![A printed circuit board in KiCad on a laptop](../../assets/projects/relay-computer/kicad.jpg)
 
 My relay computer wouldn't just be a schematic on a piece of paper, so I converted it into a new PCB document.
 
@@ -92,7 +92,7 @@ I also had 33 LEDs, 33 resistors, 28 relays, and 9 switches. But no barrel jack.
 My relay computer required a barrel jack for 5V input, but I didn't have any on hand.
 Or did I?
 
-![A barrel jack cut off of an Arduino Uno board](/assets/projects/relay-computer/barrel-jack.jpg)
+![A barrel jack cut off of an Arduino Uno board](../../assets/projects/relay-computer/barrel-jack.jpg)
 
 I had a broken Arduino Uno board lying around, so I salvaged the barrel jack from that.
 I cut the bottom-left corner off the board and desoldered the connector.
@@ -101,8 +101,8 @@ All done!
 Time to solder!
 I gathered all of the tools and materials I needed&mdash;a soldering iron, the necessary components, a multimeter, and a few other tools.
 
-![A soldering iron and other tools surrounding a circuit board](/assets/projects/relay-computer/soldering.jpg)
-![Diodes, resistors, and LEDs on a circuit board](/assets/projects/relay-computer/components.jpg)
+![A soldering iron and other tools surrounding a circuit board](../../assets/projects/relay-computer/soldering.jpg)
+![Diodes, resistors, and LEDs on a circuit board](../../assets/projects/relay-computer/components.jpg)
 
 I inserted the diodes, resistors, and LEDs into the holes in the PCB and soldered them in place.
 Perfect&mdash;right?
@@ -113,14 +113,14 @@ I ran power between each LED's positive leg and ground, but one didn't work.
 After futher investigation, I discovered that the **ground plane** didn't connect that LED's cathode to the other grounds.
 It was essentially "broken."
 
-![A wire taped to the bottom of a circuit board](/assets/projects/relay-computer/fix.jpg)
+![A wire taped to the bottom of a circuit board](../../assets/projects/relay-computer/fix.jpg)
 
 To fix this, I used an X-ACTO blade to scrape away the solder mask and soldered a wire between the two floating ground planes.
 
 After testing again, the LEDs lit!
 Time to solder the relays.
 
-![Four LEDs in a row lit on a circuit board](/assets/projects/relay-computer/led-test.jpg)
+![Four LEDs in a row lit on a circuit board](../../assets/projects/relay-computer/led-test.jpg)
 
 The relays fit perfectly into their holes, but I knew that they would fall out if I turned the PCB upside-down to solder.
 I decided to use masking tape on the tops of the relays so they would stay together, and flipped the PCB with a piece of cardboard underneath to keep the relays in place.
@@ -128,7 +128,7 @@ I decided to use masking tape on the tops of the relays so they would stay toget
 It was done!
 I had finished making the world's most inconvenient calculator.
 
-![Twenty relays attached to a circuit board](/assets/projects/relay-computer/relays.jpg)
+![Twenty relays attached to a circuit board](../../assets/projects/relay-computer/relays.jpg)
 
 ## Usage
 

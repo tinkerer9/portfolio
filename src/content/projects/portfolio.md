@@ -6,7 +6,7 @@ description: >-
 date: 2026-07-04
 updated: 2026-12-30
 image:
-  path: /assets/projects/portfolio/homepage.jpg
+  src: ../../assets/projects/portfolio/homepage.jpg
   alt: A screenshot of maxparisi.me, my portfolio
 ---
 
@@ -55,7 +55,7 @@ In fact, I'm considering transfering my domain registration for [Cloudflare's Re
 
 ## Web Framework
 
-![A screenshot of source code being written in VS Code](/assets/projects/portfolio/vs-code.jpg)
+![A screenshot of source code being written in VS Code](../../assets/projects/portfolio/vs-code.jpg)
 
 I already had subdomains hooked up, such as [`photos.maxparisi.me`](https://photos.maxparisi.me) for sharing pictures I've taken and [`gh.maxparisi.me`](https://gh.maxparisi.me) for [GitHub Pages](https://docs.github.com/pages).
 
@@ -75,17 +75,6 @@ Astro supports [Content Collections](https://docs.astro.build/en/guides/content-
 
 I've used this for generating an Astro file, [`projects/[...slug].astro`](/github/portfolio/blob/main/src/pages/projects/[...slug].astro), which compiles to HTML.
 I also used a dynamic route for a Markdown file, [`projects/[...slug].md.ts`](/github/portfolio/blob/main/src/pages/projects/[...slug].md.ts) which helps LLMs read my content more easily.
-
-## Redirects
-
-Cloudflare Workers supports adding a [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) file, which I can use for sharing short links instead of long ones.
-
-For example, instead of sharing the full link to the GitHub repository with the source code to my portfolio, `github.com/tinkerer9/portfolio`, I can just share `maxparisi.me/source`.
-
-I can also make **dynamic redirects**, such as `maxparisi.me/gh/my-repo-name` for `github.com/tinkerer9/my-repo-name`.
-
-What if I want to share `maxparisi.me/about/athletics`?
-That's a long link, so I can also share `maxparisi.me/sports`, which redirects to the longer link.
 
 ## Icons
 

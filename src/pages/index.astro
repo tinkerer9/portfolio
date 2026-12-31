@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/max/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Pill from '../components/Pill.astro';
@@ -21,8 +23,6 @@ const projectsHidden = projects.length - shownProjects.length;
 <BaseLayout 
     title="Max Parisi" 
     description="Personal portfolio of Max Parisi, a developer and maker creating software, electronics, 3D designs, and engineering projects."
-    image="/assets/portrait.jpg"
-    imageAlt="Portrait of Max Parisi"
 >
     <div class="flex flex-col gap-20 lg:gap-48">
         <div class="site-wrapper flex flex-col gap-8 lg:gap-20">
@@ -43,12 +43,11 @@ const projectsHidden = projects.length - shownProjects.length;
                     </div>
                 </Hero>
 
-                <img
+                <Image
                     class="aspect-square w-[min(100%,30rem)] rounded-3xl object-cover object-top shadow-md lg:aspect-[3/4] lg:rounded-[4.5rem]"
                     alt="Portrait of Max Parisi"
-                    width="480"
-                    height="620"
-                    src="/assets/max/portrait.jpg"
+                    src={portrait}
+                    priority
                 />
 
                 <div class="w-[min(100%,30rem)] lg:hidden">

@@ -6,7 +6,7 @@ description: >-
 date: YYYY-MM-DD
 updated: YYYY-MM-DD
 image:
-  path: /assets/projects/myproject/image.jpg
+  src: ../../assets/projects/myproject/image.jpg
   alt: A description for the hero image # optional
 link: # optional
   href: https://example.com

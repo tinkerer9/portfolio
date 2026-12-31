@@ -114,8 +114,8 @@
 
 :root {
     --bg-placeholder: linear-gradient(transparent, transparent);
-    --bg-main: url("/assets/backgrounds/main-800w.jpg");
-    --bg-main-curves: url("/assets/backgrounds/main.svg");
+    --bg-main: url("../assets/backgrounds/main-800w.jpg");
+    --bg-main-curves: url("../assets/backgrounds/main.svg");
     --bg-subtle-1: var(--bg-placeholder);
     --bg-subtle-2: var(--bg-placeholder);
     --bg-footer: var(--bg-placeholder);
@@ -128,21 +128,21 @@
 }
 
 :root.loaded {
-    --bg-subtle-1: url("/assets/backgrounds/subtle-1-800w.jpg");
-    --bg-subtle-2: url("/assets/backgrounds/subtle-2-800w.jpg");
-    --bg-image-footer: url("/assets/backgrounds/footer-800w.jpg");
+    --bg-subtle-1: url("../assets/backgrounds/subtle-1-800w.jpg");
+    --bg-subtle-2: url("../assets/backgrounds/subtle-2-800w.jpg");
+    --bg-image-footer: url("../assets/backgrounds/footer-800w.jpg");
 }
 
 @media (min-width: 50em) {
     :root {
         --bg-scale: 1;
-        --bg-main: url("/assets/backgrounds/main-1440w.jpg");
+        --bg-main: url("../assets/backgrounds/main-1440w.jpg");
     }
 
     :root.loaded {
-        --bg-subtle-1: url("/assets/backgrounds/subtle-1-1440w.jpg");
-        --bg-subtle-2: url("/assets/backgrounds/subtle-2-1440w.jpg");
-        --bg-footer: url("/assets/backgrounds/footer-1440w.jpg");
+        --bg-subtle-1: url("../assets/backgrounds/subtle-1-1440w.jpg");
+        --bg-subtle-2: url("../assets/backgrounds/subtle-2-1440w.jpg");
+        --bg-footer: url("../assets/backgrounds/footer-1440w.jpg");
     }
 }
 

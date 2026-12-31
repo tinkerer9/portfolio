@@ -11,7 +11,7 @@ So, as far as I'm concerned, it's mine now.
 
 ## Camera
 
-![A Nikon Z6 with a 24-70mm lens](/assets/gear/camera/z6.jpg)
+![A Nikon Z6 with a 24-70mm lens](../../assets/gear/camera/z6.jpg)
 <!-- markdownlint-disable-next-line MD033 -->
 <small>**Image Credit:** [Phiarc](https://commons.wikimedia.org/wiki/File:Nikon_Z_6_with_Nikon_Z_24-70_f4_S_front_left.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons</small>
 
@@ -29,7 +29,7 @@ I own various microphones for my camera.
 
 ## Stabilizer
 
-![The DJI RS 3 Mini with a camera mounted](/assets/gear/camera/rs-3-mini.jpg)
+![The DJI RS 3 Mini with a camera mounted](../../assets/gear/camera/rs-3-mini.jpg)
 
 Shaky hands can lead to almost unusable video.
 To combat this, I got a the [DJI RS 3 Mini](https://www.dji.com/rs-3-mini), a stabilizer/gimbal for my camera.
@@ -37,7 +37,7 @@ It makes a shaky hand undetectable bu using motors and arms to move the camera i
 
 ### Lavalier
 
-![The DJI Mic 3 in its charging case](/assets/gear/camera/mic3.jpg)
+![The DJI Mic 3 in its charging case](../../assets/gear/camera/mic3.jpg)
 
 I use the **[DJI Mic 3](https://www.dji.com/mic-3)**, a tiny-yet-versatile wireless lavalier microphone able to record on my camera, phone, computer, or its internal storage.
 

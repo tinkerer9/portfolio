@@ -6,14 +6,12 @@ import Footer from '../components/Footer.astro';
 interface Props {
     title: string;
     description: string;
-    image?: string;
-    imageAlt?: string;
     noindex?: boolean;
     canonical?: string;
     markdown?: string;
 }
 
-const { title, description, image, imageAlt, noindex, canonical, markdown } = Astro.props;
+const { title, description, noindex, canonical, markdown } = Astro.props;
 
 
 const buildDate = new Date().toLocaleString('en-US', {
@@ -30,8 +28,6 @@ const buildDate = new Date().toLocaleString('en-US', {
         <MainHead
             title={title}
             description={description}
-            image={image}
-            imageAlt={imageAlt}
             noindex={noindex}
             canonical={canonical}
             markdown={markdown}

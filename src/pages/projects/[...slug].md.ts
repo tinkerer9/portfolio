@@ -1,6 +1,13 @@
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
 
 type Project = CollectionEntry<'projects'>;
+
+const images = import.meta.glob<ImageMetadata>(
+    '../../assets/**/*.{jpg,jpeg,png,webp}',
+    { eager: true, import: 'default' }
+);
 
 export async function getStaticPaths() {
     const projects = await getCollection('projects');
@@ -20,24 +27,31 @@ export async function GET({ props, url }: { props: { project: Project }; url: UR
 
     const site = url.origin;
 
-    const body = project.body
-        // use full path for links and images:
-        .replace(
-            /(!?)\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g,
-            (_: string, bang: string, text: string, href: string, rest: string) =>
-                `${bang}[${text}](${new URL(href, site).href}${rest})`
-        )
+    let body = project.body;
+    const links = [...body.matchAll(/(!?)\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g)];
+
+    for (const [link, bang, text, href, rest] of links) {
+        const image = bang && images[href];
+        const imageUrl = image
+            ? (await getImage({ src: image })).src
+            : new URL(href, site).href;
+
+        body = body.replace(link, `${bang}[${text}](${new URL(imageUrl, site).href}${rest})`);
+    }
+
+    body = body
         // remove comments:
         .replace(/^\s*<!--[\s\S]*?-->\s*\n?/gm, '')
         // keep newline spacing clean:
         .replace(/\n{3,}/g, '\n\n');
-    
+
+    const coverUrl = (await getImage({ src: project.data.image.src })).src;
     const markdown = `\
 # ${project.data.title}
 
 ${project.data.description}
 
-![${project.data.image.alt ?? ''}](${new URL(project.data.image.path, site).href})
+![${project.data.image.alt ?? ''}](${new URL(coverUrl, site).href})
 
 ${body}
 `;
