@@ -12,7 +12,6 @@ import Project from '../components/Project.astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
 
 import portrait from '../assets/max/portrait.jpg';
-import skiing from '../assets/max/skiing.jpg'; // temporary OG image
 
 type Project = CollectionEntry<'projects'>
 
@@ -25,8 +24,6 @@ const projectsHidden = projects.length - shownProjects.length;
 <BaseLayout 
     title="Max Parisi" 
     description="Personal portfolio of Max Parisi, a developer and maker creating software, electronics, 3D designs, and engineering projects."
-    image={skiing}
-    imageAlt="A picture of Max ski racing"
 >
     <div class="flex flex-col gap-20 lg:gap-48">
         <div class="site-wrapper flex flex-col gap-8 lg:gap-20">

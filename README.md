@@ -27,6 +27,10 @@ My portfolio has various pages; here are a few:
 
 [Astro files](https://docs.astro.build/en/basics/astro-pages/#astro-pages) are based on HTML but support custom [components](https://docs.astro.build/en/basics/astro-components/) for repetive layouts.
 
+### Open Graph Images
+
+The `/opengraph.png` Worker route uses Cloudflare Browser Run to capture the homepage as a 1200×630 PNG when requested. It renders the homepage on the same deployment, then caches the image by the built homepage version. The Worker uses a `BROWSER` binding, so no API token is needed. Pages with their own image continue to use it.
+
 ### Layouts
 
 I use [layouts](https://docs.astro.build/en/basics/layouts/) for my main HTML boilerplate.

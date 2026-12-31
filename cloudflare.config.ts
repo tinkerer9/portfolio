@@ -13,6 +13,7 @@ export default defineConfig({
 		},
 		env: {
 			ASSETS: bindings.assets(),
+			BROWSER: bindings.browser(),
 			SESSION: bindings.kv({ id: "9d808d3b1e3d43e9a7e3cdf381a83543" })
 		}
 	}
