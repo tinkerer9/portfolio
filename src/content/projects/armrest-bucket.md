@@ -3,7 +3,7 @@ title: Polestar Armrest Bucket
 description: >-
   My dad's Polestar 3 center console was too deep, so I designed and 3D-printed a bucket that fit in perfectly.
 date: 2025-03-19
-updated: 2026-09-09
+updated: 2026-12-31
 image:
   src: ../../assets/projects/armrest-bucket/colored.jpg
   alt: An armrest bucket for a Polestar 3 in colored light
