@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from "@astrojs/markdown-satteri";
-import { externalLinks, removeMarkdownlint } from "./src/plugins/hastPlugins";
+import { externalLinks, removeMarkdownlint } from "./src/scripts/hastPlugins";
 
 export default defineConfig({
     vite: { plugins: [ tailwindcss() ] },
