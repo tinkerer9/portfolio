@@ -11,6 +11,9 @@ export default defineConfig({
 			htmlHandling: "drop-trailing-slash",
 			notFoundHandling: "404-page"
 		},
-		env: { ASSETS: bindings.assets() }
+		env: {
+			ASSETS: bindings.assets(),
+			SESSION: bindings.kv({ id: "9d808d3b1e3d43e9a7e3cdf381a83543" })
+		}
 	}
 });
