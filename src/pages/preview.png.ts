@@ -45,10 +45,11 @@ export const GET: APIRoute = async ({ request }) => {
                 "Content-Type": "image/png",
                 "Cache-Control": import.meta.env.DEV
                     ? "no-store"
-                    : "public, max-age=31536000, immutable"
+                    : "public, max-age=604800"
             }
         });
         await cache?.put(cacheKey, response.clone());
+        console.log("New preview image generated and cached.")
         return response;
     } catch (error) {
         console.error("Failed to generate preview image:", error);
