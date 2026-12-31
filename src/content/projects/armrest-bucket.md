@@ -38,7 +38,7 @@ I could mill it out of metal, or CNC it out of wood.
 However, I didn't have any of those tools and didn't have any experience with those methods.
 
 Then it jumped at me&mdash;I would 3D print the bucket.
-I have experience 3D and printing, and after getting a [new 3D printer](https://us.store.bambulab.com/products/a1), I realized I could find a 3D model online and print it out of PETG.
+I have experience 3D printing, and after getting a [new 3D printer](https://us.store.bambulab.com/products/a1), I realized I could find a 3D model online and print it out of PETG.
 
 I found a [model online](https://cults3d.com/en/3d-model/gadget/polestar-3-armrest-organizer) that could work&mdash;but I could do better.
 
