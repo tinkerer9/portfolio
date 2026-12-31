@@ -23,6 +23,8 @@ const { Content } = await render(project);
     description={project.data.description}
     markdown={markdown}
     noindex={project.data.noindex}
+    image={project.data.image.src}
+    imageAlt={project.data.image.alt}
 >
     <div class="flex flex-col gap-15">
         <header class="border-b border-gray-800 pb-10">

@@ -27,7 +27,7 @@ export default defineConfig({
             fallbacks: [ "sans-serif" ]
         }
     ],
-    adapter: cloudflare(),
+    adapter: cloudflare({ imageService: 'compile' }),
     site: 'https://maxparisi.me',
     trailingSlash: 'never',
     prefetch: { prefetchAll: true },

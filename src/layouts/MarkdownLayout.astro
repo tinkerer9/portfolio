@@ -11,6 +11,8 @@ const { frontmatter } = Astro.props;
     title={`${frontmatter.title} | Max Parisi`}
     description={frontmatter.description}
     noindex={frontmatter.noindex}
+    image={frontmatter.image?.src}
+    imageAlt={frontmatter.image?.alt}
 >
     <div class="flex flex-col gap-15">
         <header>

@@ -1,14 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import skiing from '../../assets/max/skiing.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import MoreLink from '../../components/MoreLink.astro';
+
+import skiing from '../../assets/max/skiing.jpg';
 ---
 
 <BaseLayout 
     title="About Me | Max Parisi" 
     description="I am a developer and maker passionate about programming, engineering, 3D design, and building creative projects."
+    image={skiing}
+    imageAlt="A picture of Max ski racing"
 >
     <div class="flex flex-col gap-20">
         <main class="site-wrapper flex flex-col gap-14 lg:grid lg:grid-cols-[1fr_60%_1fr] lg:[&>*:first-child]:col-start-2">

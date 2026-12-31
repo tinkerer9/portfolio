@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import MainHead from '../components/MainHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -9,10 +10,9 @@ interface Props {
     noindex?: boolean;
     canonical?: string;
     markdown?: string;
+    image?: ImageMetadata;
+    imageAlt?: string;
 }
-
-const { title, description, noindex, canonical, markdown } = Astro.props;
-
 
 const buildDate = new Date().toLocaleString('en-US', {
     dateStyle: 'long',
@@ -25,13 +25,7 @@ const buildDate = new Date().toLocaleString('en-US', {
 <Fragment set:html={`<!-- Last built on ${buildDate} with ${Astro.generator} -->`} />
 <html lang="en" itemscope itemtype="https://schema.org/Article">
     <head>
-        <MainHead
-            title={title}
-            description={description}
-            noindex={noindex}
-            canonical={canonical}
-            markdown={markdown}
-        />
+        <MainHead {...Astro.props} />
     </head>
     <body>
         <div class="flex flex-col backgrounds">

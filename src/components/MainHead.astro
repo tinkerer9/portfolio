@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { getSchema } from "../utils/schema";
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
     title: string;
@@ -9,20 +10,32 @@ interface Props {
     noindex?: boolean;
     canonical?: string;
     markdown?: string;
+    image?: ImageMetadata;
+    imageAlt?: string;
 }
 
-const { title, description, noindex, canonical, markdown } = Astro.props;
+const { title, description, noindex, canonical, markdown, image, imageAlt } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
-const schema = getSchema({
-    title,
-    description,
-    site: Astro.site?.origin ?? Astro.url.origin,
-    pathname: Astro.url.pathname
-});
+const schema = JSON.stringify(
+    getSchema({
+        title,
+        description,
+        site: Astro.site?.origin ?? Astro.url.origin,
+        pathname: Astro.url.pathname
+    })
+);
 
-const jsonLdString = JSON.stringify(schema);
+const optimizedImage = image && await getImage({
+    src: image,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    format: "jpeg",
+    quality: 85
+});
+const imageUrl = optimizedImage && new URL(optimizedImage.src, Astro.site).href;
 ---
 
 {/* Essential Elements */}
@@ -58,13 +71,22 @@ const jsonLdString = JSON.stringify(schema);
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content="Max Parisi" />
 <meta property="og:locale" content="en_US" />
-{/* OG image metadata is disabled until image URLs are configured for imported assets. */}
+{ imageUrl && <>
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    { imageAlt && <meta property="og:image:alt" content={imageAlt} /> }
+</> }
 
 {/* Twitter Cards */}
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{/* Twitter image metadata is disabled until image URLs are configured for imported assets. */}
+{ imageUrl && <>
+    <meta name="twitter:image" content={imageUrl} />
+    { imageAlt && <meta name="twitter:image:alt" content={imageAlt} /> }
+</> }
 
 {/* Sitemap and RSS Feed */}
 <link rel="sitemap" href="/sitemap.xml" />
@@ -76,4 +98,4 @@ const jsonLdString = JSON.stringify(schema);
 <Font cssVariable="--font-rubik" preload />
 
 {/* JSON-LD Schema */}
-<script type="application/ld+json" set:html={jsonLdString} />
+<script type="application/ld+json" set:html={schema} />
