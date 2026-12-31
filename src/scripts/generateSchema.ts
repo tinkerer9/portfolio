@@ -7,7 +7,7 @@ interface SchemaProps {
     pathname: string;
 }
 
-export function getSchema({ title, description, site, pathname }: SchemaProps) {
+export function generateSchema({ title, description, site, pathname }: SchemaProps) {
     const base = site.replace(/\/$/, '');
     const url = new URL(pathname, base).href;
 

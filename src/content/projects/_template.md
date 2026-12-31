@@ -30,7 +30,7 @@ Do not use an h1 header.
 
 ### Subheading
 
-Use an h4 header inside an h3 heading.
+Use an h3 header inside an h2 heading.
 Continue this down to h6.
 
 ## Formatting

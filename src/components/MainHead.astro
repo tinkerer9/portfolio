@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getSchema } from "../utils/schema";
+import { generateSchema } from "../scripts/generateSchema";
 import { Font, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -19,7 +19,7 @@ const { title, description, noindex, canonical, markdown, image, imageAlt } = As
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
 const schema = JSON.stringify(
-    getSchema({
+    generateSchema({
         title,
         description,
         site: Astro.site?.origin ?? Astro.url.origin,

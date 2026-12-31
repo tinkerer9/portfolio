@@ -28,14 +28,18 @@ const buildDate = new Date().toLocaleString('en-US', {
         <MainHead {...Astro.props} />
     </head>
     <body>
-        <div class="flex flex-col backgrounds">
+        <div class="flex min-h-screen flex-col overflow-x-clip backgrounds">
             <Nav />
-            <slot />
+            <main class="flex-1">
+                <slot />
+            </main>
             <Footer />
         </div>
 
         <script>
-            addEventListener('load', () => document.documentElement.classList.add('loaded'));
+            window.addEventListener('load', () => {
+                document.documentElement.classList.add('loaded');
+            });
         </script>
     </body>
 </html>
